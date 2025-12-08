@@ -1,6 +1,6 @@
 class ImportsController < ApplicationController
 
-    def index
+  def index
     @imports = Import.order(created_at: :desc).limit(20)
     @recent_contacts = Contact.recent.limit(5)
   end
@@ -12,6 +12,10 @@ class ImportsController < ApplicationController
   def create
     @import = Import.new(import_params)
     @import.filename = import_params[:file].original_filename
+    @import.total_rows = 0
+    @import.processed_rows = 0
+    @import.successful_rows = 0
+    @import.failed_rows = 0
 
     if @import.save
       ImportCsvJob.perform_later(@import.id)

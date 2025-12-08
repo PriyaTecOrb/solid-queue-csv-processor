@@ -18,9 +18,14 @@
   <div class="space-y-6">
     <% if @imports.any? %>
       <div class="bg-white shadow overflow-hidden sm:rounded-md">
+        
         <ul class="divide-y divide-gray-200">
-          <%= render @imports %>
-        </ul>
+        <% @imports.each do |import| %>
+          <%= tag.li id: "import_#{import.id}" do %>
+            <%= render partial: "imports/import", locals: { import: import } %>
+          <% end %>
+        <% end %>
+      </ul>
       </div>
     <% else %>
       <div class="text-center bg-white py-12 px-4 rounded-lg shadow sm:px-6">

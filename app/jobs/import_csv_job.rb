@@ -35,46 +35,38 @@ class ImportCsvJob < ApplicationJob
         failed += 1
         errors << { row: index + 2, data: row.to_h, error: e.message }
       end
+
+
+      # Update progress every 10 rows
+      if (index + 1) % 10 == 0
+        import.update!(
+          processed_rows: index + 1,
+          successful_rows: successful,
+          failed_rows: failed
+        )
+        broadcast_progress(import)
+      end
     end
 
-    # Update import status
+    # Final update
     import.update!(
-      status: :completed,
+      processed_rows: total_rows,
       successful_rows: successful,
       failed_rows: failed,
-      errors: errors
+      status: :completed,
+      error_details: { errors: errors }
     )
-  end
 
-	# Update progress every 10 rows
-	if (index + 1) % 10 == 0
-		import.update!(
-			processed_rows: index + 1,
-			successful_rows: successful,
-			failed_rows: failed
-		)
-		broadcast_progress(import)
-	end
+      # Generate error report if there are errors
+      generate_error_report(import, errors) if errors.any?
 
-	# Final update
-	import.update!(
-		processed_rows: total_rows,
-		successful_rows: successful,
-		failed_rows: failed,
-		status: :completed,
-		error_details: { errors: errors }
-	)
-
-	# Generate error report if there are errors
-    generate_error_report(import, errors) if errors.any?
-
-    broadcast_completion(import)
-	rescue => e
-    import.update!(
-      status: :failed,
-      error_message: e.message
-    )
-    raise	
+      broadcast_completion(import)
+    rescue => e
+      import.update!(
+        status: :failed,
+        error_message: e.message
+      )
+      raise	
   end
 
 	private
