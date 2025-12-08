@@ -1,0 +1,46 @@
+<div class="container mx-auto px-4 py-8">
+  <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8">
+    <div class="mb-4 sm:mb-0">
+      <h1 class="text-2xl font-bold text-gray-900">CSV Exports</h1>
+      <p class="text-gray-500 mt-1">Manage your exported contact lists</p>
+    </div>
+    <%= link_to new_export_path, 
+        class: "inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500" do %>
+      <svg class="-ml-1 mr-2 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+      </svg>
+      New Export
+    <% end %>
+  </div>
+
+  <% if @exports.any? %>
+    <div class="grid grid-cols-1 gap-6">
+      <%= render @exports %>
+    </div>
+  <% else %>
+    <div class="bg-white overflow-hidden shadow rounded-lg">
+      <div class="px-4 py-12 sm:p-6 text-center">
+        <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+        <h3 class="mt-2 text-lg font-medium text-gray-900">No exports yet</h3>
+        <p class="mt-1 text-sm text-gray-500">Get started by creating a new export of your contacts.</p>
+        <div class="mt-6">
+          <%= link_to new_export_path, 
+              class: "inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500" do %>
+            <svg class="-ml-1 mr-2 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+            </svg>
+            New Export
+          <% end %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+
+  <% if @exports.total_pages > 1 %>
+    <div class="mt-8">
+      <%= paginate @exports %>
+    </div>
+  <% end %>
+</div>

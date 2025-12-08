@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  filename: MyString
+  total_rows: 1
+  processed_rows: 1
+  successful_rows: 1
+  failed_rows: 1
+  status: MyString
+
+two:
+  filename: MyString
+  total_rows: 1
+  processed_rows: 1
+  successful_rows: 1
+  failed_rows: 1
+  status: MyString

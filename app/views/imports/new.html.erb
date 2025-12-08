@@ -1,0 +1,102 @@
+<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <div class="mb-8">
+    <h1 class="text-2xl font-bold text-gray-900">New CSV Import</h1>
+    <p class="mt-1 text-sm text-gray-500">Upload a CSV file to import contacts</p>
+  </div>
+
+  <div class="bg-white shadow overflow-hidden sm:rounded-lg">
+    <div class="px-4 py-5 sm:p-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- File Upload Section -->
+        <div>
+          <h2 class="text-lg font-medium text-gray-900 mb-4">Upload CSV File</h2>
+          <%= form_with model: @import, url: imports_path, local: true, class: "space-y-6" do |f| %>
+            <div class="space-y-4">
+              <div>
+                <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md">
+                  <div class="space-y-1 text-center">
+                    <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
+                      <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <div class="flex text-sm text-gray-600">
+                      <label for="import_file" class="relative cursor-pointer bg-white rounded-md font-medium text-blue-600 hover:text-blue-500 focus-within:outline-none">
+                        <span>Upload a file</span>
+                        <%= f.file_field :file, 
+                            accept: ".csv", 
+                            required: true,
+                            class: "sr-only" %>
+                      </label>
+                      <p class="pl-1">or drag and drop</p>
+                    </div>
+                    <p class="text-xs text-gray-500">CSV up to 10MB</p>
+                  </div>
+                </div>
+                <p id="file-selected" class="mt-2 text-sm text-gray-500 text-center hidden">No file selected</p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-end space-x-3 pt-4 border-t border-gray-200">
+              <%= link_to "Cancel", imports_path, 
+                  class: "px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" %>
+              <%= f.submit "Start Import", 
+                  class: "inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" %>
+            </div>
+          <% end %>
+        </div>
+
+        <!-- Requirements Section -->
+        <div class="border-l border-gray-200 pl-8">
+          <h2 class="text-lg font-medium text-gray-900 mb-4">CSV Format Requirements</h2>
+          
+          <div class="prose prose-sm text-gray-500">
+            <p>Your CSV must have these columns:</p>
+            <ul class="list-disc pl-5 space-y-1">
+              <li><strong>name</strong> (required)</li>
+              <li><strong>email</strong> (required, must be valid email)</li>
+              <li><strong>phone</strong> (optional, format: XXX-XXX-XXXX)</li>
+              <li><strong>company</strong> (optional)</li>
+              <li><strong>notes</strong> (optional)</li>
+            </ul>
+
+            <div class="mt-6">
+              <h3 class="text-sm font-medium text-gray-900">Example CSV:</h3>
+              <div class="mt-2 bg-gray-50 p-3 rounded-md overflow-x-auto">
+                <pre class="text-xs text-gray-800">name,email,phone,company,notes
+                John Doe,john@example.com,555-123-4567,Acme Corp,VIP client
+                Jane Smith,jane@example.com,555-987-6543,Tech Inc,New contact</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-6">
+    <%= link_to imports_path, class: "inline-flex items-center text-sm font-medium text-blue-600 hover:text-blue-500" do %>
+      <svg class="mr-1 h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+        <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd" />
+      </svg>
+      Back to Imports
+    <% end %>
+  </div>
+</div>
+
+<script>
+  // Show selected file name
+  document.addEventListener('DOMContentLoaded', function() {
+    const fileInput = document.querySelector('input[type="file"]');
+    const fileSelected = document.getElementById('file-selected');
+
+    if (fileInput && fileSelected) {
+      fileInput.addEventListener('change', function() {
+        if (this.files.length > 0) {
+          fileSelected.textContent = `Selected: ${this.files[0].name}`;
+          fileSelected.classList.remove('hidden');
+        } else {
+          fileSelected.classList.add('hidden');
+        }
+      });
+    }
+  });
+</script>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "CSV Processor" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+    <%= turbo_stream_from "imports" %>
+    <%= turbo_stream_from "exports" %>
+    <%= turbo_stream_from "notifications" %>
+  </head>
+
+  <body class="bg-gray-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm fixed w-full top-0 z-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16">
+          <div class="flex">
+            <div class="flex-shrink-0 flex items-center">
+              <span class="text-xl font-bold text-gray-800">CSV Processor</span>
+            </div>
+            <div class="hidden sm:ml-6 sm:flex sm:space-x-8">
+              <%= nav_link "Dashboard", root_path, 
+                  class: "inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium",
+                  active_class: "border-green-500 text-gray-900",
+                  inactive_class: "border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700" %>
+                  
+              <%= nav_link "Imports", imports_path,
+                  class: "inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium",
+                  active_class: "border-green-500 text-gray-900",
+                  inactive_class: "border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700" %>
+                  
+              <%= nav_link "Exports", exports_path,
+                  class: "inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium",
+                  active_class: "border-green-500 text-gray-900",
+                  inactive_class: "border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700" %>
+                  
+              <%= nav_link "Contacts", contacts_path,
+                  class: "inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium",
+                  active_class: "border-green-500 text-gray-900",
+                  inactive_class: "border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700" %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-20 pb-10 px-4 sm:px-6 lg:px-8">
+      <!-- Flash Messages -->
+      <% if notice || alert %>
+        <div class="max-w-7xl mx-auto mb-6">
+          <% if notice %>
+            <div class="rounded-md bg-green-50 p-4">
+              <div class="flex">
+                <div class="flex-shrink-0">
+                  <svg class="h-5 w-5 text-green-400" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                  </svg>
+                </div>
+                <div class="ml-3">
+                  <p class="text-sm font-medium text-green-800"><%= notice %></p>
+                </div>
+              </div>
+            </div>
+          <% end %>
+          <% if alert %>
+            <div class="rounded-md bg-red-50 p-4">
+              <div class="flex">
+                <div class="flex-shrink-0">
+                  <svg class="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
+                  </svg>
+                </div>
+                <div class="ml-3">
+                  <p class="text-sm font-medium text-red-800"><%= alert %></p>
+                </div>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+
+      <!-- Page Content -->
+      <div class="max-w-7xl mx-auto">
+        <%= yield %>
+      </div>
+    </main>
+  </body>
+</html>

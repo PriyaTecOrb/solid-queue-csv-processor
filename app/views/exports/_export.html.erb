@@ -1,0 +1,71 @@
+<div class="bg-white rounded-lg shadow-md overflow-hidden border border-gray-100 hover:shadow-lg transition-shadow duration-200">
+  <div class="p-5">
+    <!-- Header Section -->
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4">
+      <div class="mb-3 sm:mb-0">
+        <h3 class="text-lg font-medium text-gray-900 truncate max-w-xs" title="<%= export.filename %>">
+          <%= export.filename %>
+        </h3>
+        <div class="flex items-center text-sm text-gray-500 mt-1">
+          <span>Created <%= time_ago_in_words(export.created_at) %> ago</span>
+          <span class="mx-2">•</span>
+          <span>Type: <%= export.export_type.titleize %></span>
+        </div>
+      </div>
+      <span class="px-3 py-1 text-xs font-medium rounded-full 
+          <%= export.completed? ? 'bg-green-100 text-green-800' : 
+              export.failed? ? 'bg-red-100 text-red-800' : 
+              'bg-yellow-100 text-yellow-800' %>">
+        <%= export.status.titleize %>
+      </span>
+    </div>
+
+    <!-- Processing State -->
+    <% if export.processing? %>
+      <div class="flex items-center p-4 bg-blue-50 rounded-md">
+        <div class="animate-spin rounded-full h-5 w-5 border-b-2 border-blue-500 mr-3"></div>
+        <p class="text-blue-700 font-medium">Generating CSV file...</p>
+      </div>
+    <% end %>
+
+    <!-- Completed State -->
+    <% if export.completed? %>
+      <div class="grid grid-cols-2 gap-4 mb-4">
+        <div class="bg-gray-50 p-3 rounded-md">
+          <p class="text-sm text-gray-500">Records</p>
+          <p class="text-lg font-semibold text-gray-900"><%= export.total_records %></p>
+        </div>
+        <div class="bg-gray-50 p-3 rounded-md">
+          <p class="text-sm text-gray-500">File Size</p>
+          <p class="text-lg font-semibold text-gray-900"><%= number_to_human_size(export.file.byte_size) %></p>
+        </div>
+      </div>
+
+      <div class="flex justify-end">
+        <%= link_to download_export_path(export), 
+            class: "inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500" do %>
+          <svg class="-ml-1 mr-2 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+          </svg>
+          Download CSV
+        <% end %>
+      </div>
+    <% end %>
+
+    <!-- Failed State -->
+    <% if export.failed? %>
+      <div class="p-4 bg-red-50 rounded-md border-l-4 border-red-400">
+        <div class="flex">
+          <div class="flex-shrink-0">
+            <svg class="h-5 w-5 text-red-400" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
+            </svg>
+          </div>
+          <div class="ml-3">
+            <p class="text-sm text-red-700"><%= export.error_message %></p>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>
